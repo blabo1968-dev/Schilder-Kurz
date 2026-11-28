@@ -1,0 +1,3354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SCHILDER- &amp; LINIEN-MEISTER | Schilder Kurz GmbH Plochingen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0f14;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .font-tech {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .btn-release {
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border: 1px solid #fcd34d;
+      color: #0f172a;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-release:active {
+      transform: scale(0.97);
+    }
+    .btn-release.active-traffic {
+      background: linear-gradient(145deg, #059669, #047857);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      border-color: #34d399;
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: linear-gradient(145deg, #242d38, #181f27);
+      border: 1px solid #374352;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+      transition: transform 0.1s ease;
+    }
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f14] text-slate-100">
+
+  <!-- Mobile-First Hauptcontainer -->
+  <div class="w-full max-w-[480px] flex flex-col flex-1 px-3 py-2.5 gap-2">
+
+    <!-- Header / Branding -->
+    <header class="flex items-center justify-between bg-[#151b23] border border-slate-700/70 rounded-xl px-3 py-2 shadow-lg">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- SVG Emblem: Verkehrsschild & Fahrbahnlinie -->
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500/25 to-red-900/35 border border-amber-400/40 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,3 21,19 3,19" fill="#ffffff" stroke="#ef4444" stroke-width="2.4" stroke-linejoin="round"/>
+            <line x1="12" y1="9" x2="12" y2="14" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="16.5" r="1.2" fill="#0f172a"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-tech text-sm sm:text-base font-bold tracking-wide text-amber-400 leading-tight truncate">
+            SCHILDER- &amp; LINIEN-MEISTER
+          </h1>
+          <p class="text-[11px] text-slate-400 leading-tight truncate">
+            <span class="text-slate-100 font-semibold">Schilder Kurz GmbH</span> &bull; 73207 Plochingen
+          </p>
+        </div>
+      </div>
+
+      <!-- Reset & Ton Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnResetLevel" title="Einsatz neu starten" class="btn-secondary p-2 rounded-lg text-slate-300 hover:text-white" aria-label="Level neu starten">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button id="btnSound" title="Ton an/aus" class="btn-secondary p-2 rounded-lg text-amber-400 hover:text-amber-300" aria-label="Ton umschalten">
+          <svg id="iconSoundOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="iconSoundOff" class="w-4 h-4 hidden text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Telemetrie-Leiste -->
+    <section class="grid grid-cols-5 gap-1.5 bg-[#151b23] border border-slate-700/70 rounded-xl p-2 text-center shadow-md">
+      <div class="bg-[#0d1117] rounded-lg py-1 px-1 border border-slate-800">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400">Einsatz</div>
+        <div class="font-tech text-sm sm:text-base font-bold text-amber-400">
+          <span id="uiLevel">1</span>/<span id="uiMaxLevels">12</span>
+        </div>
+      </div>
+      <div class="bg-[#0d1117] rounded-lg py-1 px-1 border border-slate-800">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400">Zeit</div>
+        <div id="uiTime" class="font-tech text-sm sm:text-base font-bold text-sky-400">0.0s</div>
+      </div>
+      <div class="bg-[#0d1117] rounded-lg py-1 px-1 border border-slate-800">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400">Züge</div>
+        <div id="uiMoves" class="font-tech text-sm sm:text-base font-bold text-slate-200">0</div>
+      </div>
+      <div class="bg-[#0d1117] rounded-lg py-1 px-1 border border-slate-800">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400">Punkte</div>
+        <div id="uiScore" class="font-tech text-sm sm:text-base font-bold text-emerald-400">0</div>
+      </div>
+      <div class="bg-[#0d1117] rounded-lg py-1 px-1 border border-slate-800">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400">Rekord</div>
+        <div id="uiHighscore" class="font-tech text-sm sm:text-base font-bold text-amber-300">0</div>
+      </div>
+    </section>
+
+    <!-- Auftrags-Banner -->
+    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#19212c] border border-slate-700/60 text-xs">
+      <span id="uiLevelName" class="font-semibold text-amber-200 truncate">1. Werkseinfahrt Plochingen markieren</span>
+      <span id="uiHint" class="text-slate-300 text-[11px] shrink-0 ml-2">Linien drehen &amp; Schild wählen</span>
+    </div>
+
+    <!-- Interaktives Asphalt-Spielfeld -->
+    <main class="relative w-full aspect-[4/5] max-h-[58dvh] bg-[#141920] rounded-2xl border-2 border-slate-700/80 shadow-2xl overflow-hidden">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Hinweis-Toast im Spielfeld -->
+      <div id="toastOverlay" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-10 opacity-0 transition-opacity duration-200">
+        <div id="toastText" class="px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-lg border backdrop-blur-md bg-red-950/95 border-red-400 text-red-100 whitespace-nowrap">
+          Markierung unterbrochen!
+        </div>
+      </div>
+
+      <!-- Abnahme-Erfolgsfenster -->
+      <div id="modalOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center">
+        <div class="w-full max-w-xs bg-[#18202a] border border-amber-400/50 rounded-2xl p-5 shadow-2xl">
+          <div class="w-12 h-12 mx-auto mb-2.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-400">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h2 id="modalTitle" class="font-tech text-xl font-bold text-amber-400 mb-1">ABNAHME BESTANDEN!</h2>
+          <p id="modalSubtitle" class="text-xs text-slate-300 mb-4">StVO-orientiert umgesetzt – präsentiert von Schilder Kurz GmbH, Plochingen.</p>
+
+          <div class="grid grid-cols-3 gap-2 bg-[#10151c] rounded-xl p-2.5 mb-4 border border-slate-800 text-center">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Zeit</div>
+              <div id="modalTime" class="font-tech text-sm font-bold text-sky-400">11.2s</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Züge</div>
+              <div id="modalMoves" class="font-tech text-sm font-bold text-slate-200">7</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase">Punkte</div>
+              <div id="modalPoints" class="font-tech text-sm font-bold text-emerald-400">+950</div>
+            </div>
+          </div>
+
+          <button id="btnNextLevel" class="w-full py-2.5 px-4 rounded-xl font-tech font-bold text-sm uppercase tracking-wider bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg hover:brightness-110 active:scale-95 transition">
+            Nächster Einsatz &rarr;
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Haupt-Aktionsleiste: Strecke freigeben + Einsatz-Blättern -->
+    <section class="flex items-center gap-1.5">
+      <button id="btnReleaseTraffic" class="btn-release flex-1 py-3 px-3 rounded-xl font-tech font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span id="btnReleaseText" class="truncate">Strecke freigeben</span>
+      </button>
+
+      <!-- Level-Umschalter -->
+      <div class="flex items-center bg-[#151b23] border border-slate-700/80 rounded-xl p-0.5 shrink-0">
+        <button id="btnPrevLvl" class="p-2.5 text-slate-300 hover:text-amber-400 disabled:opacity-30" aria-label="Vorheriger Einsatz">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="btnNextLvlSkip" class="p-2.5 text-slate-300 hover:text-amber-400 disabled:opacity-30" aria-label="Nächster Einsatz">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Aufklappbare Bereiche: Spielregeln & Impressum -->
+    <section class="flex flex-col gap-1.5 mt-0.5">
+      <details class="bg-[#151b23] border border-slate-700/70 rounded-xl overflow-hidden">
+        <summary class="px-3.5 py-2.5 text-xs font-semibold text-slate-200 flex items-center justify-between cursor-pointer hover:bg-slate-800/50">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Spielregeln &amp; Einsatz-Handbuch
+          </span>
+          <span class="text-slate-400 text-[11px]">Tippen zum Öffnen &#9662;</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1 text-xs text-slate-300 space-y-1.5 border-t border-slate-800 leading-relaxed">
+          <p><strong class="text-amber-400">1. Bodenmarkierungen ausrichten:</strong> Tippe auf ein Asphalt-Feld, um die weiße Fahrbahnlinie (Gerade, Kurve, Abzweig, Zebrastreifen) um 90° zu drehen.</p>
+          <p><strong class="text-amber-400">2. Verkehrsschilder setzen:</strong> Tippe auf einen runden <em>Schilder-Sockel</em> am Straßenrand, um das richtige Schild durchzuschalten (z. B. <strong>Tempo 30</strong>, <strong>Vorfahrt</strong>, <strong>Fußgänger</strong>, <strong>Baustelle</strong> oder <strong>Sackgasse</strong>).</p>
+          <p><strong class="text-amber-400">3. Verkehrs-Abnahme:</strong> Tippe auf <em>„Strecke freigeben“</em>. Stimmt die Linienführung bis zur Ausfahrt und stehen alle Schilder richtig, rollt das Einsatzfahrzeug sauber durch!</p>
+        </div>
+      </details>
+
+      <details class="bg-[#151b23] border border-slate-700/70 rounded-xl overflow-hidden">
+        <summary class="px-3.5 py-2.5 text-xs font-semibold text-slate-200 flex items-center justify-between cursor-pointer hover:bg-slate-800/50">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            Impressum &amp; Datenschutz
+          </span>
+          <span class="text-slate-400 text-[11px]">Tippen zum Öffnen &#9662;</span>
+        </summary>
+        <div class="px-3.5 pb-3 pt-1 text-xs text-slate-300 space-y-1 border-t border-slate-800 leading-relaxed">
+          <p class="font-semibold text-amber-300">Präsentiert für: Schilder Kurz GmbH</p>
+          <p>Verkehrstechnik &bull; Beschilderung &bull; Straßenmarkierung</p>
+          <p>Brühlstr. 6 &bull; 73207 Plochingen &bull; <a href="https://www.schilderkurz.de" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline">www.schilderkurz.de</a></p>
+          <div class="pt-1.5 mt-1.5 border-t border-slate-800/80">
+            <p class="font-semibold text-slate-100">Spieleentwicklung &amp; Umsetzung:</p>
+            <p>Blankenhagen Spieleentwicklung &bull; Jörg Blankenhagen</p>
+            <p>Kanalstraße 31, 73614 Schorndorf</p>
+            <p>E-Mail: <a href="mailto:spieleentwicklung@freenet.de" class="text-amber-400 underline">spieleentwicklung@freenet.de</a></p>
+          </div>
+          <p class="pt-1.5 text-[11px] text-slate-400">
+            Hinweis: Dieses Spiel speichert deinen persönlichen Spielstand und Highscore ausschließlich lokal auf deinem Gerät (localStorage). Es werden keinerlei personenbezogene Daten übertragen oder erhoben.
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- KI-Transparenzhinweis -->
+    <footer class="mt-auto pt-1 pb-2 text-center">
+      <p class="text-[10px] text-slate-500 leading-snug">
+        Dieses Spiel wurde unter Zuhilfenahme einer Künstlichen Intelligenz erstellt und von einem Menschen überprüft.
+      </p>
+    </footer>
+
+  </div>
+
+<script>
+/**
+ * SCHILDER- & LINIEN-MEISTER
+ * Eigenständiges Werbe- & Geschicklichkeitsspiel für Verkehrstechnik,
+ * Schilderbau & Bodenmarkierungen (12 Einsätze).
+ */
+(function() {
+  'use strict';
+
+  // =========================================================================
+  // 1. WEB AUDIO SYNTHESIZER (Markierungs-Klick, Schilder-Montage, Abnahme)
+  // =========================================================================
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.muted = false;
+    }
+
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          this.ctx = new AudioCtx();
+        }
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+    }
+
+    toggleMute() {
+      this.muted = !this.muted;
+      return this.muted;
+    }
+
+    // Knackiger Klick beim Drehen einer Bodenmarkierung
+    playLineTurn() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.065);
+
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.075);
+    }
+
+    // Metallisches Einrasten beim Wechseln eines Verkehrsschildes
+    playSignSwitch() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(920, now);
+      osc.frequency.exponentialRampToValueAtTime(1320, now + 0.07);
+
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.085);
+    }
+
+    // Warnton bei unterbrochener Strecke oder falschem Schild
+    playError() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.linearRampToValueAtTime(125, now + 0.25);
+
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+
+    // Erfolgs-Fanfare bei bestandener Abnahme
+    playSuccess() {
+      if (this.muted) return;
+      this.init();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        const start = now + idx * 0.075;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.16, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.42);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.45);
+      });
+    }
+  }
+
+  const sound = new SoundEngine();
+
+  // =========================================================================
+  // 2. RICHTUNGEN, FAHRBAHN-TYPEN & VERKEHRSSCHILDER
+  // Richtungen: 0 = Oben (N), 1 = Rechts (E), 2 = Unten (S), 3 = Links (W)
+  // =========================================================================
+  const DIR_N = 0, DIR_E = 1, DIR_S = 2, DIR_W = 3;
+  const DR = [-1, 0, 1, 0];
+  const DC = [0, 1, 0, -1];
+
+  const ROAD_CONNECTIONS = {
+    'grass': [],
+    'building': [],
+    'straight': [DIR_E, DIR_W],        // Gerade Fahrbahn mit Leitlinie
+    'elbow': [DIR_N, DIR_E],           // 90°-Kurve
+    'tee': [DIR_E, DIR_S, DIR_W],      // T-Einmündung
+    'cross': [DIR_N, DIR_E, DIR_S, DIR_W], // Kreuzung
+    'zebra': [DIR_E, DIR_W],           // Gerade mit Zebrastreifen (FGÜ)
+    'stopend': [DIR_W]                 // Sackgasse / Wendeende
+  };
+
+  function getConnections(type, rot) {
+    const base = ROAD_CONNECTIONS[type] || [];
+    return base.map(d => (d + rot) % 4);
+  }
+
+  // Verfügbare Verkehrsschilder für die Sockel
+  const SIGN_TYPES = [
+    { id: '30', label: 'Tempo 30' },
+    { id: 'priority', label: 'Vorfahrt' },
+    { id: 'zebra', label: 'Fußgänger' },
+    { id: 'work', label: 'Baustelle' },
+    { id: 'deadend', label: 'Sackgasse' }
+  ];
+
+  // =========================================================================
+  // 3. 12 HANDGEFERTIGTE, StVO-ORIENTIERTE EINSATZ-LEVEL
+  // =========================================================================
+  // Jeder Schilder-Sockel steht direkt an seiner zugehörigen Verkehrssituation:
+  // - 'zebra' (VZ 350 FGÜ) -> unmittelbar neben einem Zebrastreifen ('zebra')
+  // - 'deadend' (VZ 357 Sackgasse) -> unmittelbar an der Stichstraße ('stopend')
+  // - 'work' (VZ 123 Arbeitsstelle) -> unmittelbar neben der Baustellen-Absperrung ('building')
+  // - 'priority' (VZ 301 Vorfahrt) -> unmittelbar vor der nächsten Einmündung/Kreuzung ('tee' / 'cross')
+  // - '30' (VZ 274-30 Tempo 30) -> unmittelbar vor einer scharfen Kurve ('elbow') oder im Schulbereich
+  const LEVELS = [
+  {
+    "name": "1. Werkseinfahrt Plochingen markieren",
+    "hint": "Leitlinie verbinden & Tempo 30 vor der Kurve",
+    "rows": 4,
+    "cols": 4,
+    "source": {
+      "row": 1,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 2,
+        "col": 3,
+        "exitDir": 1,
+        "label": "BRÜHLSTR."
+      }
+    ],
+    "signs": [
+      {
+        "r": 0,
+        "c": 1,
+        "targetSign": "30",
+        "hintLabel": "Tempo 30 (vor Kurve)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "2. Schulweg Esslingen mit Zebrastreifen",
+    "hint": "Zebrastreifen ausrichten & VZ 350 (FGÜ) direkt daneben",
+    "rows": 4,
+    "cols": 5,
+    "source": {
+      "row": 2,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 1,
+        "col": 4,
+        "exitDir": 1,
+        "label": "SCHULE"
+      }
+    ],
+    "signs": [
+      {
+        "r": 0,
+        "c": 2,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "3. Baustellen-Absicherung B10 / Neckar",
+    "hint": "Arbeitsstelle (VZ 123) am Baufeld & Tempo 30 in der Kurve",
+    "rows": 5,
+    "cols": 5,
+    "source": {
+      "row": 1,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 3,
+        "col": 4,
+        "exitDir": 1,
+        "label": "UMLEITUNG"
+      }
+    ],
+    "signs": [
+      {
+        "r": 0,
+        "c": 2,
+        "targetSign": "work",
+        "hintLabel": "Baustelle (VZ 123)"
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "targetSign": "30",
+        "hintLabel": "Tempo 30 (Kurve)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "4. Gewerbegebiet Nürtingen & Sackgasse",
+    "hint": "Vorfahrt an der Einmündung & Sackgasse (VZ 357) an Stichstraße",
+    "rows": 5,
+    "cols": 5,
+    "source": {
+      "row": 2,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 1,
+        "col": 4,
+        "exitDir": 1,
+        "label": "GEWERBE"
+      }
+    ],
+    "signs": [
+      {
+        "r": 3,
+        "c": 0,
+        "targetSign": "priority",
+        "hintLabel": "Vorfahrt (VZ 301)"
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "targetSign": "deadend",
+        "hintLabel": "Sackgasse (VZ 357)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "tee",
+          "r": 3
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "stopend",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "5. Logistik-Hafen & Thermoplast-Markierung",
+    "hint": "FGÜ direkt am Zebrastreifen & Vorfahrt an der Gabelung",
+    "rows": 5,
+    "cols": 5,
+    "source": {
+      "row": 2,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 1,
+        "col": 4,
+        "exitDir": 1,
+        "label": "HAFEN A"
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "exitDir": 1,
+        "label": "HAFEN B"
+      }
+    ],
+    "signs": [
+      {
+        "r": 0,
+        "c": 2,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "targetSign": "priority",
+        "hintLabel": "Vorfahrt (VZ 301)"
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "tee",
+          "r": 3
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "6. Ortskern Kirchheim / Wernau",
+    "hint": "VZ 350 (FGÜ) am Zebrastreifen & Tempo 30 an der S-Kurve",
+    "rows": 6,
+    "cols": 5,
+    "source": {
+      "row": 1,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 4,
+        "col": 4,
+        "exitDir": 1,
+        "label": "ZENTRUM"
+      }
+    ],
+    "signs": [
+      {
+        "r": 0,
+        "c": 1,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "targetSign": "30",
+        "hintLabel": "Tempo 30 (S-Kurve)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "7. Zubringer Göppingen / Filderstadt",
+    "hint": "Vorfahrt an Kreuzung, Sackgasse am Stumpf & FGÜ am Überweg",
+    "rows": 6,
+    "cols": 5,
+    "source": {
+      "row": 2,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 0,
+        "col": 4,
+        "exitDir": 1,
+        "label": "FILS"
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "exitDir": 1,
+        "label": "FILDER"
+      }
+    ],
+    "signs": [
+      {
+        "r": 1,
+        "c": 1,
+        "targetSign": "priority",
+        "hintLabel": "Vorfahrt (VZ 301 Kreuzung)"
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "targetSign": "deadend",
+        "hintLabel": "Sackgasse (VZ 357)"
+      },
+      {
+        "r": 5,
+        "c": 3,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "cross",
+          "r": 0
+        },
+        {
+          "t": "stopend",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "8. Remstal-Spange Schorndorf",
+    "hint": "Tempo 30 vor Kurve, Baustelle am Baufeld & Vorfahrt an Einmündung",
+    "rows": 6,
+    "cols": 5,
+    "source": {
+      "row": 0,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 2,
+        "col": 4,
+        "exitDir": 1,
+        "label": "REMS"
+      },
+      {
+        "row": 5,
+        "col": 4,
+        "exitDir": 1,
+        "label": "SCHORNDORF"
+      }
+    ],
+    "signs": [
+      {
+        "r": 1,
+        "c": 1,
+        "targetSign": "30",
+        "hintLabel": "Tempo 30 (Kurve)"
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "targetSign": "work",
+        "hintLabel": "Baustelle (VZ 123)"
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "targetSign": "priority",
+        "hintLabel": "Vorfahrt (VZ 301)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "elbow",
+          "r": 2
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 2
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "stopend",
+          "r": 1
+        }
+      ],
+      [
+        {
+          "t": "elbow",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "cross",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 2
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "9. Schulbereich Nord / Süd",
+    "hint": "Zwei Zebrastreifen jeweils mit VZ 350 (FGÜ) & Tempo 30",
+    "rows": 5,
+    "cols": 5,
+    "source": {
+      "row": 2,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 0,
+        "col": 4,
+        "exitDir": 1,
+        "label": "NORD"
+      },
+      {
+        "row": 4,
+        "col": 4,
+        "exitDir": 1,
+        "label": "SÜD"
+      }
+    ],
+    "signs": [
+      {
+        "r": 1,
+        "c": 2,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "targetSign": "30",
+        "hintLabel": "Tempo 30 (Schulzone)"
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "cross",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 2
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "stopend",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 0
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "10. Industriepark mit Stichstraße",
+    "hint": "Sackgasse (VZ 357) oben, Baustelle am Baufeld & FGÜ unten",
+    "rows": 5,
+    "cols": 5,
+    "source": {
+      "row": 1,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 3,
+        "col": 4,
+        "exitDir": 1,
+        "label": "LOGISTIK"
+      }
+    ],
+    "signs": [
+      {
+        "r": 0,
+        "c": 0,
+        "targetSign": "deadend",
+        "hintLabel": "Sackgasse (VZ 357)"
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "targetSign": "work",
+        "hintLabel": "Baustelle (VZ 123)"
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "stopend",
+          "r": 3
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "tee",
+          "r": 2
+        },
+        {
+          "t": "elbow",
+          "r": 2
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "stopend",
+          "r": 3
+        },
+        {
+          "t": "elbow",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 2
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 0
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "tee",
+          "r": 2
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "11. Dreifach-Verteiler Filstal",
+    "hint": "Vorfahrt an der T-Einmündung, FGÜ am Überweg & Tempo 30 in der Kurve",
+    "rows": 6,
+    "cols": 5,
+    "source": {
+      "row": 2,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 0,
+        "col": 4,
+        "exitDir": 1,
+        "label": "WEST"
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "exitDir": 1,
+        "label": "MITTE"
+      },
+      {
+        "row": 5,
+        "col": 4,
+        "exitDir": 1,
+        "label": "OST"
+      }
+    ],
+    "signs": [
+      {
+        "r": 1,
+        "c": 0,
+        "targetSign": "priority",
+        "hintLabel": "Vorfahrt (VZ 301)"
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      },
+      {
+        "r": 5,
+        "c": 3,
+        "targetSign": "30",
+        "hintLabel": "Tempo 30 (Kurve)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "cross",
+          "r": 0
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "stopend",
+          "r": 3
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "tee",
+          "r": 2
+        },
+        {
+          "t": "elbow",
+          "r": 2
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 0
+        }
+      ]
+    ]
+  },
+  {
+    "name": "12. Meisterprüfung Schilder Kurz Plochingen",
+    "hint": "Königsdisziplin: Alle 4 Zeichen passend zur Verkehrssituation einsetzen!",
+    "rows": 6,
+    "cols": 6,
+    "source": {
+      "row": 1,
+      "col": 0,
+      "entryDir": 3
+    },
+    "exits": [
+      {
+        "row": 0,
+        "col": 5,
+        "exitDir": 1,
+        "label": "STUTTGART"
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "exitDir": 1,
+        "label": "PLOCHINGEN"
+      },
+      {
+        "row": 5,
+        "col": 5,
+        "exitDir": 1,
+        "label": "SCHORNDORF"
+      }
+    ],
+    "signs": [
+      {
+        "r": 0,
+        "c": 1,
+        "targetSign": "30",
+        "hintLabel": "Tempo 30 (vor Kurve)"
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "targetSign": "priority",
+        "hintLabel": "Vorfahrt (VZ 301)"
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "targetSign": "zebra",
+        "hintLabel": "Fußgänger (VZ 350 FGÜ)"
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "targetSign": "work",
+        "hintLabel": "Baustelle (VZ 123)"
+      }
+    ],
+    "solution": [
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 1
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "tee",
+          "r": 3
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "tee",
+          "r": 3
+        },
+        {
+          "t": "zebra",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 1
+        },
+        {
+          "t": "building",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        }
+      ],
+      [
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "grass",
+          "r": 0
+        },
+        {
+          "t": "elbow",
+          "r": 3
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        },
+        {
+          "t": "straight",
+          "r": 0
+        }
+      ]
+    ]
+  }
+];
+
+  // =========================================================================
+  // 4. SPIELZUSTAND & LOCALSTORAGE
+  // =========================================================================
+  const STORAGE_KEY = 'blankenhagen_schilder_linien_v1';
+
+  let savedState = {
+    highscore: 0,
+    unlockedLevel: 0
+  };
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (typeof parsed.highscore === 'number') savedState.highscore = parsed.highscore;
+      if (typeof parsed.unlockedLevel === 'number') {
+        savedState.unlockedLevel = Math.min(LEVELS.length - 1, Math.max(0, parsed.unlockedLevel));
+      }
+    }
+  } catch (e) {}
+
+  function persistState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+    } catch (e) {}
+  }
+
+  const game = {
+    levelIndex: 0,
+    grid: [],
+    signs: [],
+    rows: 4,
+    cols: 4,
+    source: null,
+    exits: [],
+    moves: 0,
+    elapsedTime: 0,
+    timerRunning: false,
+    lastFrameTime: 0,
+    totalScore: 0,
+    trafficActive: false,
+    signFeedbackVisible: false,
+    state: 'idle', // 'idle' | 'checking' | 'won'
+    activeCells: new Set(),
+    cars: [],
+    layout: {
+      cellSize: 60,
+      gridX: 0,
+      gridY: 0,
+      gridW: 0,
+      gridH: 0
+    }
+  };
+
+  // =========================================================================
+  // 5. DOM ELEMENTE & UI HELPER
+  // =========================================================================
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const uiLevel = document.getElementById('uiLevel');
+  const uiMaxLevels = document.getElementById('uiMaxLevels');
+  const uiTime = document.getElementById('uiTime');
+  const uiMoves = document.getElementById('uiMoves');
+  const uiScore = document.getElementById('uiScore');
+  const uiHighscore = document.getElementById('uiHighscore');
+  const uiLevelName = document.getElementById('uiLevelName');
+  const uiHint = document.getElementById('uiHint');
+
+  const btnReleaseTraffic = document.getElementById('btnReleaseTraffic');
+  const btnReleaseText = document.getElementById('btnReleaseText');
+  const btnResetLevel = document.getElementById('btnResetLevel');
+  const btnSound = document.getElementById('btnSound');
+  const iconSoundOn = document.getElementById('iconSoundOn');
+  const iconSoundOff = document.getElementById('iconSoundOff');
+  const btnPrevLvl = document.getElementById('btnPrevLvl');
+  const btnNextLvlSkip = document.getElementById('btnNextLvlSkip');
+
+  const toastOverlay = document.getElementById('toastOverlay');
+  const toastText = document.getElementById('toastText');
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSubtitle = document.getElementById('modalSubtitle');
+  const modalTime = document.getElementById('modalTime');
+  const modalMoves = document.getElementById('modalMoves');
+  const modalPoints = document.getElementById('modalPoints');
+  const btnNextLevel = document.getElementById('btnNextLevel');
+
+  uiMaxLevels.textContent = LEVELS.length;
+  uiHighscore.textContent = savedState.highscore;
+
+  let toastTimeout = null;
+  function showToast(msg, isError = true) {
+    toastText.textContent = msg;
+    toastText.className = isError
+      ? 'px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-lg border backdrop-blur-md bg-red-950/95 border-red-400 text-red-100 whitespace-nowrap'
+      : 'px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide shadow-lg border backdrop-blur-md bg-emerald-950/95 border-emerald-400 text-emerald-100 whitespace-nowrap';
+    toastOverlay.style.opacity = '1';
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastOverlay.style.opacity = '0';
+    }, 2400);
+  }
+
+  function updateHUD() {
+    uiLevel.textContent = game.levelIndex + 1;
+    uiTime.textContent = game.elapsedTime.toFixed(1) + 's';
+    uiMoves.textContent = game.moves;
+    uiScore.textContent = game.totalScore;
+    uiHighscore.textContent = savedState.highscore;
+
+    btnPrevLvl.disabled = game.levelIndex <= 0;
+    btnNextLvlSkip.disabled = game.levelIndex >= savedState.unlockedLevel;
+
+    if (game.trafficActive) {
+      btnReleaseTraffic.classList.add('active-traffic');
+      btnReleaseText.textContent = 'Abnahme läuft...';
+    } else {
+      btnReleaseTraffic.classList.remove('active-traffic');
+      btnReleaseText.textContent = 'Strecke freigeben';
+    }
+  }
+
+  // =========================================================================
+  // 6. LEVEL LADEN & VERMISCHEN
+  // =========================================================================
+  function loadLevel(idx) {
+    game.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, idx));
+    const lvl = LEVELS[game.levelIndex];
+
+    game.rows = lvl.rows;
+    game.cols = lvl.cols;
+    game.source = { ...lvl.source };
+    game.exits = lvl.exits.map(e => ({ ...e }));
+    game.moves = 0;
+    game.elapsedTime = 0;
+    game.timerRunning = false;
+    game.trafficActive = false;
+    game.signFeedbackVisible = false;
+    game.state = 'idle';
+    game.activeCells.clear();
+    game.cars = [];
+
+    modalOverlay.classList.add('hidden');
+    uiLevelName.textContent = lvl.name;
+    uiHint.textContent = lvl.hint;
+
+    // Schilder-Sockel initialisieren (bewusst mit anderem Schild starten)
+    game.signs = lvl.signs.map((s) => {
+      const targetIdx = SIGN_TYPES.findIndex(st => st.id === s.targetSign);
+      const startIdx = (targetIdx + 1 + Math.floor(Math.random() * (SIGN_TYPES.length - 1))) % SIGN_TYPES.length;
+      return {
+        r: s.r,
+        c: s.c,
+        targetSign: s.targetSign,
+        hintLabel: s.hintLabel,
+        currentIdx: startIdx,
+        popAnim: 1
+      };
+    });
+
+    // Fahrbahn-Raster aufbauen & verdrehen
+    game.grid = [];
+    let rotatedAny = false;
+
+    for (let r = 0; r < game.rows; r++) {
+      const rowArr = [];
+      for (let c = 0; c < game.cols; c++) {
+        const def = lvl.solution[r][c];
+        const cell = {
+          type: def.t,
+          r: def.r,
+          rot: def.r,
+          visualAngle: def.r * (Math.PI / 2)
+        };
+
+        if (cell.type === 'straight' || cell.type === 'zebra') {
+          cell.rot = (cell.r + 1) % 4;
+          rotatedAny = true;
+        } else if (cell.type === 'elbow' || cell.type === 'tee' || cell.type === 'stopend') {
+          const offset = 1 + Math.floor(Math.random() * 3);
+          cell.rot = (cell.r + offset) % 4;
+          rotatedAny = true;
+        } else if (cell.type === 'cross') {
+          cell.rot = Math.floor(Math.random() * 4);
+        }
+
+        cell.visualAngle = cell.rot * (Math.PI / 2);
+        rowArr.push(cell);
+      }
+      game.grid.push(rowArr);
+    }
+
+    if (!rotatedAny) {
+      game.grid[0][0].rot = (game.grid[0][0].rot + 1) % 4;
+      game.grid[0][0].visualAngle = game.grid[0][0].rot * (Math.PI / 2);
+    }
+
+    resizeCanvas();
+    updateHUD();
+  }
+
+  // =========================================================================
+  // 7. VERKEHRS- & BESCHILDERUNGS-PRÜFUNG
+  // =========================================================================
+  function evaluateTrafficPlan() {
+    const connected = new Set();
+    const errors = [];
+    const queue = [];
+
+    const startR = game.source.row;
+    const startC = game.source.col;
+    const neededEntry = game.source.entryDir;
+
+    const startCell = game.grid[startR][startC];
+    const startConns = getConnections(startCell.type, startCell.rot);
+
+    if (!startConns.includes(neededEntry)) {
+      return {
+        ok: false,
+        connected,
+        reason: 'Einfahrt links noch nicht angeschlossen!'
+      };
+    }
+
+    connected.add(`${startR},${startC}`);
+    queue.push({ r: startR, c: startC });
+
+    while (queue.length > 0) {
+      const curr = queue.shift();
+      const cell = game.grid[curr.r][curr.c];
+      const conns = getConnections(cell.type, cell.rot);
+
+      for (const dir of conns) {
+        if (curr.r === startR && curr.c === startC && dir === game.source.entryDir) {
+          continue;
+        }
+
+        const matchingExit = game.exits.find(
+          ex => ex.row === curr.r && ex.col === curr.c && ex.exitDir === dir
+        );
+        if (matchingExit) {
+          continue;
+        }
+
+        const nr = curr.r + DR[dir];
+        const nc = curr.c + DC[dir];
+        const opp = (dir + 2) % 4;
+
+        if (nr < 0 || nr >= game.rows || nc < 0 || nc >= game.cols) {
+          errors.push('Fahrbahn endet im Grünen!');
+          continue;
+        }
+
+        const neighbor = game.grid[nr][nc];
+        const neighborConns = getConnections(neighbor.type, neighbor.rot);
+
+        if (!neighborConns.includes(opp)) {
+          errors.push('Markierungslinie unterbrochen!');
+          continue;
+        }
+
+        const key = `${nr},${nc}`;
+        if (!connected.has(key)) {
+          connected.add(key);
+          queue.push({ r: nr, c: nc });
+        }
+      }
+    }
+
+    if (errors.length > 0) {
+      return { ok: false, connected, reason: errors[0] };
+    }
+
+    // Alle Ausfahrten erreicht?
+    for (const ex of game.exits) {
+      const exCell = game.grid[ex.row][ex.col];
+      const exConns = getConnections(exCell.type, exCell.rot);
+      if (!connected.has(`${ex.row},${ex.col}`) || !exConns.includes(ex.exitDir)) {
+        return {
+          ok: false,
+          connected,
+          reason: `Ausfahrt „${ex.label}“ noch nicht verbunden!`
+        };
+      }
+    }
+
+    // Alle Verkehrsschilder richtig gesetzt?
+    for (const sign of game.signs) {
+      const chosen = SIGN_TYPES[sign.currentIdx];
+      if (chosen.id !== sign.targetSign) {
+        return {
+          ok: false,
+          connected,
+          reason: `Falsches Schild: Hier gehört „${sign.hintLabel}“ hin!`
+        };
+      }
+    }
+
+    return { ok: true, connected, reason: '' };
+  }
+
+  function handleReleaseTraffic() {
+    if (game.state === 'won' || game.state === 'checking') return;
+
+    game.signFeedbackVisible = true;
+    const result = evaluateTrafficPlan();
+    game.activeCells = result.connected;
+    game.trafficActive = true;
+    game.state = 'checking';
+    updateHUD();
+
+    if (!result.ok) {
+      sound.playError();
+      showToast(result.reason, true);
+      setTimeout(() => {
+        if (game.state === 'checking') {
+          game.trafficActive = false;
+          game.state = 'idle';
+          game.activeCells.clear();
+          updateHUD();
+        }
+      }, 1500);
+      return;
+    }
+
+    // Alles StVO-konform! Einsatzfahrzeug fährt über die Strecke
+    game.timerRunning = false;
+    sound.playSuccess();
+    showToast('Perfekt! Strecke & Schilder freigegeben!', false);
+    spawnInspectionCars();
+
+    setTimeout(() => {
+      completeLevel();
+    }, 1350);
+  }
+
+  function spawnInspectionCars() {
+    const { gridX, gridY, gridW, cellSize } = game.layout;
+    game.cars = game.exits.map((ex, idx) => ({
+      x: gridX - 35 - idx * 24,
+      y: gridY + (game.source.row + 0.5) * cellSize,
+      targetY: gridY + (ex.row + 0.5) * cellSize,
+      endX: gridX + gridW + 45,
+      speed: 220 + idx * 25
+    }));
+  }
+
+  function completeLevel() {
+    game.state = 'won';
+
+    const timePenalty = Math.floor(game.elapsedTime * 11);
+    const movePenalty = Math.max(0, (game.moves - 6) * 14);
+    const levelBonus = (game.levelIndex + 1) * 100;
+    const earned = Math.max(150, 1000 + levelBonus - timePenalty - movePenalty);
+
+    game.totalScore += earned;
+    if (game.totalScore > savedState.highscore) {
+      savedState.highscore = game.totalScore;
+    }
+    if (game.levelIndex + 1 > savedState.unlockedLevel && game.levelIndex + 1 < LEVELS.length) {
+      savedState.unlockedLevel = game.levelIndex + 1;
+    }
+    persistState();
+    updateHUD();
+
+    modalTime.textContent = game.elapsedTime.toFixed(1) + 's';
+    modalMoves.textContent = game.moves;
+    modalPoints.textContent = '+' + earned;
+
+    if (game.levelIndex === LEVELS.length - 1) {
+      modalTitle.textContent = 'STRASSENMEISTER!';
+      modalSubtitle.textContent = 'Alle 12 Einsätze für Schilder Kurz GmbH (Plochingen) abgenommen!';
+      btnNextLevel.textContent = 'Nochmal von vorne spielen';
+    } else {
+      modalTitle.textContent = 'ABNAHME BESTANDEN!';
+      modalSubtitle.textContent = 'StVO-orientiert umgesetzt – Schilder Kurz GmbH, Plochingen.';
+      btnNextLevel.textContent = 'Nächster Einsatz \u2192';
+    }
+
+    modalOverlay.classList.remove('hidden');
+  }
+
+  // =========================================================================
+  // 8. GRAFIK-ENGINE (ASPHALT, MARKIERUNGSLINIEN, VERKEHRSSCHILDER, AUTOS)
+  // =========================================================================
+  function resizeCanvas() {
+    const parent = canvas.parentElement;
+    if (!parent) return;
+    const rect = parent.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const w = rect.width;
+    const h = rect.height;
+
+    const sideMargin = Math.max(50, w * 0.15);
+    const topMargin = 20;
+    const bottomMargin = 20;
+
+    const availW = w - sideMargin * 2;
+    const availH = h - topMargin - bottomMargin;
+
+    const cellSize = Math.floor(Math.min(availW / game.cols, availH / game.rows));
+    const gridW = cellSize * game.cols;
+    const gridH = cellSize * game.rows;
+    const gridX = Math.floor((w - gridW) / 2);
+    const gridY = Math.floor((h - gridH) / 2);
+
+    game.layout = { cellSize, gridX, gridY, gridW, gridH, width: w, height: h };
+  }
+
+  function drawBackground(w, h) {
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+    bgGrad.addColorStop(0, '#131922');
+    bgGrad.addColorStop(1, '#0b0f14');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Dezentes Planungsraster im Hintergrund
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.045)';
+    ctx.lineWidth = 1;
+    const step = 24;
+    for (let x = 0; x < w; x += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+      ctx.stroke();
+    }
+    for (let y = 0; y < h; y += step) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+      ctx.stroke();
+    }
+  }
+
+  function drawGridBase() {
+    const { gridX, gridY, cellSize, gridW, gridH } = game.layout;
+
+    // Baufeld-Rahmen
+    ctx.fillStyle = '#18221d';
+    ctx.strokeStyle = 'rgba(71, 85, 105, 0.5)';
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, gridX - 4, gridY - 4, gridW + 8, gridH + 8, 10);
+    ctx.fill();
+    ctx.stroke();
+
+    for (let r = 0; r < game.rows; r++) {
+      for (let c = 0; c < game.cols; c++) {
+        const x = gridX + c * cellSize;
+        const y = gridY + r * cellSize;
+
+        // Grünstreifen / Bankett als Basis
+        ctx.fillStyle = (r + c) % 2 === 0 ? '#1b2822' : '#17231e';
+        ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
+      }
+    }
+  }
+
+  // Einfahrt links & Ausfahrten rechts
+  function drawEntryAndExits() {
+    const { gridX, gridW, gridY, cellSize, width } = game.layout;
+
+    // Einfahrt links
+    const inY = gridY + (game.source.row + 0.5) * cellSize;
+    const inW = Math.min(46, gridX - 8);
+    const inH = cellSize * 0.68;
+    const inX = gridX - inW - 4;
+
+    ctx.fillStyle = '#27303f';
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, inX, inY - inH / 2, inW, inH, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    // Gelbe Leitlinie ins Spielfeld
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(inX + 8, inY);
+    ctx.lineTo(gridX + 2, inY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 8px "Chakra Petch", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('START', inX + inW / 2, inY - inH / 2 - 4);
+
+    // Ausfahrten rechts
+    const rightEdge = gridX + gridW;
+    game.exits.forEach((ex) => {
+      const outY = gridY + (ex.row + 0.5) * cellSize;
+      const outW = Math.min(46, width - rightEdge - 8);
+      const outH = cellSize * 0.68;
+      const outX = rightEdge + 4;
+
+      const isReached = game.trafficActive && game.activeCells.has(`${ex.row},${ex.col}`) &&
+        getConnections(game.grid[ex.row][ex.col].type, game.grid[ex.row][ex.col].rot).includes(ex.exitDir);
+
+      ctx.fillStyle = isReached ? '#064e3b' : '#27303f';
+      ctx.strokeStyle = isReached ? '#34d399' : '#64748b';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, outX, outY - outH / 2, outW, outH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = isReached ? '#6ee7b7' : '#ffffff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(rightEdge - 2, outY);
+      ctx.lineTo(outX + outW - 8, outY);
+      ctx.stroke();
+
+      ctx.fillStyle = isReached ? '#6ee7b7' : '#cbd5e1';
+      ctx.font = 'bold 8px "Chakra Petch", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ex.label, outX + outW / 2, outY - outH / 2 - 4);
+    });
+  }
+
+  // Zeichnet ein Asphalt-Segment + weiße Fahrbahnmarkierung
+  function drawRoadCell(r, c) {
+    const cell = game.grid[r][c];
+    if (cell.type === 'grass') return;
+
+    const { gridX, gridY, cellSize } = game.layout;
+    const cx = gridX + (c + 0.5) * cellSize;
+    const cy = gridY + (r + 0.5) * cellSize;
+    const half = cellSize * 0.5;
+    const roadW = cellSize * 0.66;
+
+    // Sanfte Dreh-Animation
+    const targetAngle = cell.rot * (Math.PI / 2);
+    let diff = targetAngle - cell.visualAngle;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    if (Math.abs(diff) < 0.01) {
+      cell.visualAngle = targetAngle;
+    } else {
+      cell.visualAngle += diff * 0.28;
+    }
+
+    // Gebäude / Sperrfläche außerhalb der Straße
+    if (cell.type === 'building') {
+      const pad = 4;
+      const bx = gridX + c * cellSize + pad;
+      const by = gridY + r * cellSize + pad;
+      const bw = cellSize - pad * 2;
+
+      ctx.fillStyle = '#293241';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, bx, by, bw, bw, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Rot-weiße Baustellen-Bake im Block
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(bx + bw * 0.25, by + bw * 0.42, bw * 0.5, bw * 0.16);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(bx + bw * 0.37, by + bw * 0.42, bw * 0.13, bw * 0.16);
+      ctx.fillRect(bx + bw * 0.62, by + bw * 0.42, bw * 0.13, bw * 0.16);
+      return;
+    }
+
+    const isHighlighted = game.trafficActive && game.activeCells.has(`${r},${c}`);
+    const baseDirs = ROAD_CONNECTIONS[cell.type] || [];
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(cell.visualAngle);
+
+    // 1. Asphalt-Decke zeichnen
+    ctx.lineCap = 'butt';
+    baseDirs.forEach((dir) => {
+      const ex = DC[dir] * half;
+      const ey = DR[dir] * half;
+
+      // Bordstein-Kante
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = roadW + 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+
+      // Dunkler Asphalt
+      ctx.strokeStyle = isHighlighted ? '#1e293b' : '#262e3a';
+      ctx.lineWidth = roadW;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+    });
+
+    // Asphalt-Mittelpunkt
+    ctx.fillStyle = isHighlighted ? '#1e293b' : '#262e3a';
+    ctx.beginPath();
+    ctx.arc(0, 0, roadW * 0.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Weiße / Gelbe Fahrbahn-Markierungslinien
+    ctx.strokeStyle = isHighlighted ? '#34d399' : '#f8fafc';
+    ctx.lineWidth = Math.max(2.5, cellSize * 0.065);
+    ctx.setLineDash([5, 4]);
+    baseDirs.forEach((dir) => {
+      const ex = DC[dir] * (half - 2);
+      const ey = DR[dir] * (half - 2);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // 3. Spezial-Markierungen: Zebrastreifen
+    if (cell.type === 'zebra') {
+      ctx.fillStyle = '#ffffff';
+      const stripeCount = 4;
+      const stripeH = (roadW * 0.72) / (stripeCount * 2 - 1);
+      const stripeW = cellSize * 0.34;
+      for (let i = 0; i < stripeCount; i++) {
+        const sy = -roadW * 0.36 + i * stripeH * 2;
+        ctx.fillRect(-stripeW / 2, sy, stripeW, stripeH);
+      }
+    }
+
+    // 4. Spezial-Markierungen: Sackgassen-Sperrlinie (rot-weiß)
+    if (cell.type === 'stopend') {
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(2, -roadW * 0.38, 5, roadW * 0.76);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(2, -roadW * 0.16, 5, roadW * 0.32);
+    }
+
+    ctx.restore();
+  }
+
+  // Zeichnet die interaktiven Verkehrsschilder auf ihren Sockeln
+  function drawTrafficSigns() {
+    const { gridX, gridY, cellSize } = game.layout;
+
+    game.signs.forEach((sign) => {
+      const cx = gridX + (sign.c + 0.5) * cellSize;
+      const cy = gridY + (sign.r + 0.5) * cellSize;
+
+      sign.popAnim += (1 - sign.popAnim) * 0.25;
+      const scale = 0.85 + 0.15 * sign.popAnim;
+      const isWrong = game.signFeedbackVisible && SIGN_TYPES[sign.currentIdx].id !== sign.targetSign;
+      const isCorrect = game.signFeedbackVisible && !isWrong;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      // Sockel-Platte im Grünstreifen
+      const plateR = cellSize * 0.39;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      ctx.strokeStyle = isWrong ? '#ef4444' : (isCorrect ? '#22c55e' : '#64748b');
+      ctx.lineWidth = isWrong ? 2.8 : 2.2;
+      ctx.setLineDash(isWrong ? [4, 3] : []);
+      ctx.beginPath();
+      ctx.arc(0, 0, plateR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const sType = SIGN_TYPES[sign.currentIdx];
+      const rSign = cellSize * 0.28;
+
+      // Verkehrsschilder möglichst nah an den Originalformen der deutschen StVO.
+      if (sType.id === '30') {
+        // VZ 274-30: weißer Kreis, roter Rand, schwarze Zahl 30
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#d71920';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, rSign, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#111111';
+        ctx.font = `900 ${Math.max(11, Math.floor(rSign * 0.98))}px Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('30', 0, 1);
+
+      } else if (sType.id === 'priority') {
+        // VZ 301: Vorfahrt – gelbe Raute mit weißem und schwarzem Rand
+        const side = rSign * 1.55;
+        ctx.save();
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#f6d84a';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(3, rSign * 0.18);
+        ctx.fillRect(-side / 2, -side / 2, side, side);
+        ctx.strokeRect(-side / 2, -side / 2, side, side);
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = Math.max(1.8, rSign * 0.09);
+        ctx.strokeRect(-side / 2, -side / 2, side, side);
+        ctx.restore();
+
+      } else if (sType.id === 'zebra') {
+        // VZ 350: blaues Quadrat mit weißem Dreieck, Fußgänger auf Zebrastreifen
+        const side = rSign * 1.62;
+        ctx.fillStyle = '#1769aa';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        roundRect(ctx, -side / 2, -side / 2, side, side, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // weißes Dreieck
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(0, -side * 0.38);
+        ctx.lineTo(side * 0.37, side * 0.30);
+        ctx.lineTo(-side * 0.37, side * 0.30);
+        ctx.closePath();
+        ctx.fill();
+
+        // schwarzer Fußgänger
+        ctx.fillStyle = '#111111';
+        ctx.beginPath();
+        ctx.arc(0, -side * 0.17, side * 0.055, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = Math.max(1.4, side * 0.045);
+        ctx.strokeStyle = '#111111';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -side * 0.10);
+        ctx.lineTo(0, side * 0.10);
+        ctx.moveTo(0, -side * 0.02);
+        ctx.lineTo(-side * 0.13, side * 0.08);
+        ctx.moveTo(0, -side * 0.02);
+        ctx.lineTo(side * 0.13, side * 0.06);
+        ctx.moveTo(0, side * 0.10);
+        ctx.lineTo(-side * 0.10, side * 0.25);
+        ctx.moveTo(0, side * 0.10);
+        ctx.lineTo(side * 0.11, side * 0.24);
+        ctx.stroke();
+
+        // Zebrastreifen unter der Figur
+        ctx.lineWidth = Math.max(1.2, side * 0.045);
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(-side * 0.28, side * (0.32 + i * 0.055));
+          ctx.lineTo(side * 0.28, side * (0.32 + i * 0.055));
+          ctx.stroke();
+        }
+
+      } else if (sType.id === 'work') {
+        // VZ 123: Arbeitsstelle – rotes Warndreieck mit schwarzer Baustellenfigur
+        const side = rSign * 1.72;
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#d71920';
+        ctx.lineWidth = 3;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -side * 0.52);
+        ctx.lineTo(side * 0.52, side * 0.43);
+        ctx.lineTo(-side * 0.52, side * 0.43);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // stilisierte Arbeitsstelle / Person mit Schaufel
+        ctx.fillStyle = '#111111';
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = Math.max(1.4, side * 0.055);
+        ctx.beginPath();
+        ctx.arc(-side * 0.08, -side * 0.14, side * 0.065, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-side * 0.07, -side * 0.06);
+        ctx.lineTo(-side * 0.15, side * 0.18);
+        ctx.lineTo(side * 0.08, side * 0.28);
+        ctx.moveTo(-side * 0.10, side * 0.02);
+        ctx.lineTo(side * 0.18, side * 0.04);
+        ctx.moveTo(-side * 0.14, side * 0.18);
+        ctx.lineTo(-side * 0.27, side * 0.34);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(side * 0.16, -side * 0.10);
+        ctx.lineTo(side * 0.31, side * 0.27);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(side * 0.28, side * 0.25);
+        ctx.lineTo(side * 0.39, side * 0.22);
+        ctx.stroke();
+
+      } else if (sType.id === 'deadend') {
+        // VZ 357: Sackgasse – blaues Quadrat mit weißem Straßenstumpf und rotem Querbalken
+        const side = rSign * 1.62;
+        ctx.fillStyle = '#1769aa';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.6;
+        roundRect(ctx, -side / 2, -side / 2, side, side, 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(2.5, side * 0.12);
+        ctx.lineCap = 'butt';
+        ctx.beginPath();
+        ctx.moveTo(0, side * 0.32);
+        ctx.lineTo(0, -side * 0.25);
+        ctx.stroke();
+        ctx.strokeStyle = '#d71920';
+        ctx.lineWidth = Math.max(2.2, side * 0.105);
+        ctx.beginPath();
+        ctx.moveTo(-side * 0.25, -side * 0.25);
+        ctx.lineTo(side * 0.25, -side * 0.25);
+        ctx.stroke();
+      }
+
+      // Erst nach „Strecke freigeben“ zeigen, ob das Schild stimmt.
+      if (game.signFeedbackVisible && isWrong) {
+        ctx.fillStyle = '#dc2626';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, -plateR * 0.82, plateR * 0.52, plateR * 1.64, 10, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 7px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('WECHSELN', 0, plateR * 0.52 + 5);
+      } else if (game.signFeedbackVisible && isCorrect) {
+        ctx.fillStyle = '#22c55e';
+        ctx.font = '900 7px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('RICHTIG', 0, plateR + 9);
+      }
+
+      ctx.restore();
+    });
+  }
+
+  function updateAndDrawCars(dt) {
+    if (!game.cars.length) return;
+
+    game.cars.forEach((car) => {
+      car.x += car.speed * dt;
+      car.y += (car.targetY - car.y) * 2.5 * dt;
+
+      // Einsatzfahrzeug (gelb-weißes Markierfahrzeug mit Rundumleuchte)
+      ctx.save();
+      ctx.translate(car.x, car.y);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, -14, -8, 28, 16, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // Frontscheibe
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(3, -6, 6, 12);
+
+      // Blinkendes Warnlicht
+      const pulse = Math.sin(performance.now() * 0.025) > 0;
+      ctx.fillStyle = pulse ? '#fef08a' : '#ea580c';
+      ctx.beginPath();
+      ctx.arc(-2, 0, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    });
+  }
+
+  function roundRect(context, x, y, width, height, radius) {
+    context.beginPath();
+    context.moveTo(x + radius, y);
+    context.lineTo(x + width - radius, y);
+    context.quadraticCurveTo(x + width, y, x + width, y + radius);
+    context.lineTo(x + width, y + height - radius);
+    context.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    context.lineTo(x + radius, y + height);
+    context.quadraticCurveTo(x, y + height, x, y + height - radius);
+    context.lineTo(x, y + radius);
+    context.quadraticCurveTo(x, y, x + radius, y);
+    context.closePath();
+  }
+
+  // =========================================================================
+  // 9. HAUPTSCHLEIFE & INTERAKTION
+  // =========================================================================
+  function gameLoop(now) {
+    if (!game.lastFrameTime) game.lastFrameTime = now;
+    const dt = Math.min(0.05, (now - game.lastFrameTime) / 1000);
+    game.lastFrameTime = now;
+
+    if (game.timerRunning) {
+      game.elapsedTime += dt;
+      uiTime.textContent = game.elapsedTime.toFixed(1) + 's';
+    }
+
+    const { width, height } = game.layout;
+    if (width && height) {
+      drawBackground(width, height);
+      drawGridBase();
+      drawEntryAndExits();
+
+      for (let r = 0; r < game.rows; r++) {
+        for (let c = 0; c < game.cols; c++) {
+          drawRoadCell(r, c);
+        }
+      }
+
+      drawTrafficSigns();
+      updateAndDrawCars(dt);
+    }
+
+    requestAnimationFrame(gameLoop);
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (game.state === 'won' || game.state === 'checking') return;
+
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const { gridX, gridY, cellSize } = game.layout;
+    const c = Math.floor((x - gridX) / cellSize);
+    const r = Math.floor((y - gridY) / cellSize);
+
+    if (r < 0 || r >= game.rows || c < 0 || c >= game.cols) return;
+
+    // 1. Prüfen, ob auf einen Schilder-Sockel getippt wurde
+    const sign = game.signs.find(s => s.r === r && s.c === c);
+    if (sign) {
+      if (!game.timerRunning) {
+        game.timerRunning = true;
+        game.lastFrameTime = performance.now();
+      }
+      game.moves++;
+      sign.currentIdx = (sign.currentIdx + 1) % SIGN_TYPES.length;
+      sign.popAnim = 0;
+      sound.playSignSwitch();
+      showToast(`Schild: ${SIGN_TYPES[sign.currentIdx].label}`, false);
+      updateHUD();
+      return;
+    }
+
+    // 2. Ansonsten drehbares Fahrbahn-Element prüfen
+    const cell = game.grid[r][c];
+    if (cell.type === 'grass' || cell.type === 'building') return;
+
+    if (!game.timerRunning) {
+      game.timerRunning = true;
+      game.lastFrameTime = performance.now();
+    }
+
+    game.moves++;
+    cell.rot = (cell.rot + 1) % 4;
+    sound.playLineTurn();
+    updateHUD();
+  });
+
+  btnReleaseTraffic.addEventListener('click', handleReleaseTraffic);
+
+  btnResetLevel.addEventListener('click', () => {
+    sound.playLineTurn();
+    loadLevel(game.levelIndex);
+  });
+
+  btnSound.addEventListener('click', () => {
+    const muted = sound.toggleMute();
+    iconSoundOn.classList.toggle('hidden', muted);
+    iconSoundOff.classList.toggle('hidden', !muted);
+  });
+
+  btnPrevLvl.addEventListener('click', () => {
+    if (game.levelIndex > 0) {
+      sound.playLineTurn();
+      loadLevel(game.levelIndex - 1);
+    }
+  });
+
+  btnNextLvlSkip.addEventListener('click', () => {
+    if (game.levelIndex < savedState.unlockedLevel) {
+      sound.playLineTurn();
+      loadLevel(game.levelIndex + 1);
+    }
+  });
+
+  btnNextLevel.addEventListener('click', () => {
+    sound.playLineTurn();
+    if (game.levelIndex < LEVELS.length - 1) {
+      loadLevel(game.levelIndex + 1);
+    } else {
+      game.totalScore = 0;
+      loadLevel(0);
+    }
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+
+  window.onload = function() {
+    loadLevel(0);
+    requestAnimationFrame(gameLoop);
+  };
+})();
+</script>
+</body>
+</html>
